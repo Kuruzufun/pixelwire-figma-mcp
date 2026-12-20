@@ -1,0 +1,18 @@
+{
+  "name": "pixelwire-workspace",
+  "private": true,
+  "workspaces": [
+    "server",
+    "plugin"
+  ],
+  "scripts": {
+    "build": "npm run build -w server && npm run build -w plugin",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w plugin",
+    "dev:plugin": "npm run dev -w plugin"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT"
+}
