@@ -16,7 +16,7 @@ like *"build a pricing card from my design tokens"* and watch it happen on the c
 - [How It Works](#how-it-works)
 - [Troubleshooting](#troubleshooting)
 - [Roadmap](#roadmap)
-- [Credits](#credits) · [License](#license)
+- [License](#license)
 
 > [!NOTE]
 > Pixelwire needs the **Figma desktop app** (Windows or macOS). The browser version of Figma can't import
@@ -473,12 +473,6 @@ file can't be written to, it uses a key that lasts only for the session.
 - Component instances: swapping and setting component properties
 - Variables: creating and binding variables
 - An npm package (`npx pixelwire-mcp`) and plugin release downloads
-
-## Credits
-
-The approach (a plugin window that relays a WebSocket to the sandbox, and leader/follower processes sharing one
-port) was learned from [gethopp/figma-mcp-bridge](https://github.com/gethopp/figma-mcp-bridge) (MIT). Pixelwire
-is a separate implementation.
 
 ## License
 
