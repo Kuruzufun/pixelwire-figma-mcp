@@ -1,7 +1,7 @@
 {
   "name": "pixelwire-mcp",
   "version": "0.1.0",
-  "description": "Pixelwire: MCP server that talks to a live Figma file through the Pixelwire plugin",
+  "description": "MCP server that lets AI tools (Claude, Cursor\u2026) read and edit live Figma files through the Pixelwire plugin. No API token, no rate limits.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -14,9 +14,12 @@
   },
   "keywords": [
     "figma",
+    "figma-plugin",
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "claude",
+    "cursor",
     "ai",
     "design"
   ],
@@ -26,11 +29,14 @@
   },
   "main": "dist/index.js",
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "node build.mjs",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "prepack": "npm run typecheck && node build.mjs && node copy-docs.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.26.0",

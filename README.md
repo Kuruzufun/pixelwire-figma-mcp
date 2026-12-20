@@ -44,7 +44,37 @@ Pixelwire talks to the **Plugin API inside the open file** instead:
 - [Node.js](https://nodejs.org) 20 or newer
 - Figma desktop app
 
-### 1. Download and build
+### 1. Add the MCP server to your AI tool
+
+The server is on npm as [`pixelwire-mcp`](https://www.npmjs.com/package/pixelwire-mcp), so there's nothing to
+download or build: your AI tool starts it with `npx`.
+
+**Claude Code**
+
+```bash
+claude mcp add --scope user pixelwire -- npx -y pixelwire-mcp
+```
+
+**Claude Desktop, Cursor, Windsurf and other clients** (JSON config):
+
+```json
+{
+  "mcpServers": {
+    "pixelwire": {
+      "command": "npx",
+      "args": ["-y", "pixelwire-mcp"]
+    }
+  }
+}
+```
+
+> [!TIP]
+> On Windows, if your client can't start `npx` directly, use `"command": "cmd"` with
+> `"args": ["/c", "npx", "-y", "pixelwire-mcp"]`.
+
+### 2. Get the Figma plugin
+
+Figma loads development plugins from a folder on your computer, so download this repo and build the plugin once:
 
 ```bash
 git clone https://github.com/Kuruzufun/pixelwire-figma-mcp.git pixelwire
@@ -53,19 +83,12 @@ npm install
 npm run build
 ```
 
-This creates `server/dist/index.js` (the MCP server) and `plugin/dist/` (the Figma plugin).
+This creates `plugin/dist/`, which `plugin/manifest.json` points to.
 
-### 2. Add the MCP server to your AI tool
+<details>
+<summary>Prefer running the server from this folder instead of npm?</summary>
 
-Replace `/path/to/pixelwire` with the folder you cloned into.
-
-**Claude Code**
-
-```bash
-claude mcp add --scope user pixelwire -- node /path/to/pixelwire/server/dist/index.js
-```
-
-**Claude Desktop, Cursor, Windsurf and other clients** (JSON config):
+The build above also creates `server/dist/index.js`. Point your AI tool at it with `node`:
 
 ```json
 {
@@ -80,6 +103,8 @@ claude mcp add --scope user pixelwire -- node /path/to/pixelwire/server/dist/ind
 
 On Windows, write the path with forward slashes (`C:/Users/you/pixelwire/server/dist/index.js`) or with escaped
 backslashes (`C:\\Users\\you\\...`).
+
+</details>
 
 ### 3. Load the plugin in Figma
 
@@ -246,8 +271,8 @@ All tools accept an optional `fileKey` to pick a file when several are connected
 {
   "mcpServers": {
     "pixelwire": {
-      "command": "node",
-      "args": ["/path/to/pixelwire/server/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "pixelwire-mcp"],
       "env": { "PIXELWIRE_ALLOW_SCRIPTS": "1" }
     }
   }
@@ -457,7 +482,7 @@ file can't be written to, it uses a key that lasts only for the session.
 
 | Problem | Fix |
 |---|---|
-| Panel stays **Connecting** or **Offline** | The server isn't running. Start your AI tool, or run `node server/dist/index.js` to test. |
+| Panel stays **Connecting** or **Offline** | The server isn't running. Start your AI tool, or run `npx -y pixelwire-mcp` in a terminal to test. |
 | Server log shows `refused socket … origin=…` | The plugin connected with an origin the server doesn't allow. Please open an issue with that line. |
 | `No Figma file is connected` | Run the Pixelwire plugin in the file you want to use. |
 | `Several files are open, pass fileKey` | Call `list_files` and pass the `fileKey` of the file you mean. |
@@ -472,7 +497,7 @@ file can't be written to, it uses a key that lasts only for the session.
 - Prototyping: reading and editing interactions and flows
 - Component instances: swapping and setting component properties
 - Variables: creating and binding variables
-- An npm package (`npx pixelwire-mcp`) and plugin release downloads
+- Plugin release downloads, so the plugin doesn't need a build step
 
 ## License
 
